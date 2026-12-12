@@ -40,6 +40,12 @@ const char *logtime(void) {
 }
 
 /*---------------------------------------------------------------------------*/
+void vlogprint(const char *fmt, va_list args) {
+	vfprintf(stderr, fmt, args);
+	fflush(stderr);
+}	
+
+/*---------------------------------------------------------------------------*/
 void logprint(const char *fmt, ...) {
 	va_list args;
 

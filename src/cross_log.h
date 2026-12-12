@@ -10,10 +10,13 @@
 
 #pragma once
 
+#include <stdarg.h>
+
 typedef enum { lSILENCE = 0, lERROR, lWARN, lINFO, lDEBUG, lSDEBUG } log_level;
 
 const char *logtime(void);
 void logprint(const char *fmt, ...);
+void vlogprint(const char *fmt, va_list args);
 log_level debug2level(char *level);
 char *level2debug(log_level level);
 void logdump(const char* data, size_t size);
