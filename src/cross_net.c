@@ -1008,7 +1008,7 @@ bool http_parse(int sock, char* method, char* resource, char* proto, key_data_li
 
 	if (res && request) {
 		if (method) sscanf(request, "%15s", method);
-		if (resource) sscanf(request, "%*s%s", resource);
+		if (resource) sscanf(request, "%*s%63s", resource);
 		if (proto) sscanf(request, "%*s%*s%15s", proto);
 	}
 
