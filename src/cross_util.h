@@ -99,6 +99,7 @@ void 		kd_free(key_data_t *kd);
 /*
 String tools
 */
+size_t strlcpy_x(char* dst, const char* src, size_t size);
 char* strextract(char* s1, char* beg, char* end);
 char* strltrim(char* s);
 char* strrtrim(char* s);

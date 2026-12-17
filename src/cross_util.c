@@ -360,6 +360,19 @@ void touch_memory(uint8_t* buf, size_t size) {
 /*----------------------------------------------------------------------------*/
 
 /*----------------------------------------------------------------------------*/
+size_t strlcpy_x(char *dst, const char* src, size_t size) {
+	size_t len = strlen(src);
+
+	if (size) {
+		size = len < size ? len : size - 1;
+		memcpy(dst, src, size);
+		dst[size] = '\0';
+	}
+
+	return len;
+}
+
+/*----------------------------------------------------------------------------*/
 char* strextract(char *s1, char *beg, char *end)
 {
 	char *p1, *p2, *res;
